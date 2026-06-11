@@ -1,0 +1,36 @@
+[profile.default]
+src = "src/ethereum"
+test = "test/ethereum"
+script = "script/ethereum"
+via_ir = true
+optimizer = true
+optimizer_runs = 200
+out = "out"
+libs = ["lib"]
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "@account-abstraction/=lib/account-abstraction/contracts/"
+]
+
+[profile.zksync]
+src = "src/zksync"
+test = "test/zksync"
+script = "script/zksync"
+out = "out-zk"
+libs = ["lib"]
+via_ir = true
+optimizer = true
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/"
+]
+
+[profile.zksync.zksync]
+compile = true
+enable_eravm_extensions = true
+suppressed_warnings = ["txorigin", "assemblycreate"]
+avoid_contracts = [
+    "src/ethereum/**",
+    "script/ethereum/**",
+    "test/ethereum/**",
+    "lib/account-abstraction/**"
+]

@@ -1,0 +1,16 @@
+# Compiler / cache
+cache/
+out/
+out-zk/
+zkout/
+
+# Deployment broadcast logs
+broadcast/
+
+# Environment (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Docs (optional local notes)
+docs/
